@@ -1,20 +1,5 @@
-# Beware:
-# - This is the id for the content block that is nested inside the page_template.yml
-# - This is NOT the id for the page
-# - This must be a globally unique ID
 id: login_context
 type: Context
-
-events:
-  onEnter:
-    # Redirect to "recertifications" if user is already logged in.
-    - id: logged_in_redirect
-      type: Link
-      skip:
-        _eq:
-          - _user: sub
-          - null
-      params: recertifications
 
 areas:
   content:
@@ -23,23 +8,37 @@ areas:
       - id: login_card
         type: Card
         style:
-          maxWidth: 300
+          maxWidth: 360
         blocks:
-          - id: login_result
-            type: Result
+          - id: login_title
+            type: Title
             properties:
-              title: Welcome
-              icon:
-                name: HomeTwoTone
-                color: "#36bc5c"
-            areas:
-              extra:
-                blocks:
-                  - id: login_button
-                    type: Button
-                    properties:
-                      title: Log in
-                    events:
-                      onClick:
-                        - id: login
-                          type: Login
+              content: WIC Staff Portal
+              level: 3
+
+          - id: username_input
+            type: TextInput
+            properties:
+              title: Username
+              placeholder: Enter your username
+
+          - id: password_input
+            type: TextInput
+            properties:
+              title: Password
+              type: password
+              placeholder: Enter your password
+
+          - id: login_button
+            type: Button
+            style:
+              marginTop: 12
+            properties:
+              title: Log in
+              block: true
+              type: primary
+            events:
+              onClick:
+                - id: go_to_recertifications
+                  type: Link
+                  params: recertifications

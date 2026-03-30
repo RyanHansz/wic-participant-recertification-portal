@@ -20,26 +20,14 @@ requests: # Requests defines all the data requests made available in this page c
           from documents
           group by submission_id
         ) d on (s.submission_id = d.submission_id)
-        left join staff_users su on (s.local_agency_id = su.local_agency_id)
-        where su.staff_user_id = :staff_user_id
-        and s.submitted = true
+        where s.submitted = true
         group by sf.submission_id, s.updated_at, la.name, d.s3_documents
         order by s.updated_at desc;
-      parameters:
-        staff_user_id:
-          _user: sub
   - id: get_local_agency
     type: KnexRaw
     connectionId: postgres
     properties:
-      query: select la.name
-        from local_agencies la
-        left join staff_users su on (la.local_agency_id = su.local_agency_id)
-        where su.staff_user_id = :staff_user_id
-        limit 1;
-      parameters:
-        staff_user_id:
-          _user: sub
+      query: select string_agg(name, ', ') as name from local_agencies;
 
 events:
   # A list of actions that gets completed each time this lowdefy context is loaded
